@@ -1,0 +1,284 @@
+import Link from "next/link";
+import Image from "next/image";
+import {  ChefHat, Clock, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+
+  CardContent,
+
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+// ================= TYPES =================
+
+type Variant = "default" | "grid" | "pantry" | "list";
+
+interface MealDBRecipe {
+  idMeal: string;
+  strMeal: string;
+  strMealThumb: string;
+}
+
+interface PantryRecipe {
+  title: string;
+  description?: string;
+  category?: string;
+  cuisine?: string;
+  prepTime?: string;
+  cookTime?: string;
+  servings?: number;
+  matchPercentage?: number;
+  missingIngredients?: string[];
+  imageUrl?: string;
+}
+
+interface StrapiRecipe {
+  title: string;
+  description?: string;
+  category?: string;
+  cuisine?: string;
+  prepTime?: string;
+  cookTime?: string;
+  servings?: number;
+  imageUrl?: string;
+}
+
+type Recipe =
+  | MealDBRecipe
+  | PantryRecipe
+  | StrapiRecipe;
+
+interface RecipeCardProps {
+  recipe: Recipe;
+  variant?: Variant;
+}
+
+// ================= COMPONENT =================
+
+export default function RecipeCard({
+  recipe,
+  variant = "default",
+}: RecipeCardProps) {
+
+  const getRecipeData = () => {
+
+    if ("strMeal" in recipe) {
+      return {
+        title: recipe.strMeal,
+        image: recipe.strMealThumb,
+        href: `/recipe?cook=${encodeURIComponent(recipe.strMeal)}`,
+        showImage: true,
+      };
+    }
+
+    if ("matchPercentage" in recipe) {
+      return {
+        title: recipe.title,
+        description: recipe.description,
+        category: recipe.category,
+        cuisine: recipe.cuisine,
+        prepTime: recipe.prepTime,
+        cookTime: recipe.cookTime,
+        servings: recipe.servings,
+        matchPercentage: recipe.matchPercentage,
+        missingIngredients: recipe.missingIngredients || [],
+        image: recipe.imageUrl,
+        href: `/recipe?cook=${encodeURIComponent(recipe.title)}`,
+        showImage: !!recipe.imageUrl,
+      };
+    }
+
+    return {
+      title: recipe.title,
+      description: recipe.description,
+      category: recipe.category,
+      cuisine: recipe.cuisine,
+      prepTime: recipe.prepTime,
+      cookTime: recipe.cookTime,
+      servings: recipe.servings,
+      image: recipe.imageUrl,
+      href: `/recipe?cook=${encodeURIComponent(recipe.title)}`,
+      showImage: !!recipe.imageUrl,
+    };
+  };
+
+  const data = getRecipeData();
+
+  // ================= GRID =================
+ if (variant === "grid") {
+  return (
+    <Link href={data.href}>
+      <Card className="rounded-none overflow-hidden border-stone-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group pt-0">
+        {data.showImage ? (
+          <div className="relative aspect-square">
+            <Image
+              src={data.image!}
+              alt={data.title}
+              fill
+              unoptimized
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <p className="text-white text-sm font-medium">
+                  Click to view recipe
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="relative aspect-square bg-linear-to-br from-orange-400 via-amber-400 to-yellow-400 flex items-center justify-center">
+            <ChefHat className="w-20 h-20 text-white/30" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
+          </div>
+        )}
+
+        <CardHeader>
+          <CardTitle className="text-lg font-bold text-stone-900 group-hover:text-orange-600 transition-colors line-clamp-2">
+            {data.title}
+          </CardTitle>
+        </CardHeader>
+      </Card>
+    </Link>
+  );
+}
+
+if (variant === "pantry") {
+  return (
+    <Card className="rounded-none border-stone-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+
+      {data.showImage && (
+        <div className="relative aspect-video">
+          <Image
+            src={data.image!}
+            alt={data.title}
+            fill
+            unoptimized
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+
+          {data.matchPercentage && (
+            <div className="absolute top-4 right-4">
+              <Badge
+                className={`${
+                  data.matchPercentage >= 90
+                    ? "bg-green-600"
+                    : data.matchPercentage >= 75
+                    ? "bg-orange-600"
+                    : "bg-stone-600"
+                } text-white text-lg px-3 py-1.5 shadow-lg`}
+              >
+                {data.matchPercentage}% Match
+              </Badge>
+            </div>
+          )}
+        </div>
+      )}
+
+      <CardHeader>
+        <div className="flex justify-between items-start">
+          <div className="flex-1">
+            <div className="flex flex-wrap gap-2 mb-3">
+              {data.cuisine && (
+                <Badge variant="outline" className="text-orange-600 border-orange-200 capitalize">
+                  {data.cuisine}
+                </Badge>
+              )}
+              {data.category && (
+                <Badge variant="outline" className="text-stone-600 border-stone-200 capitalize">
+                  {data.category}
+                </Badge>
+              )}
+            </div>
+          </div>
+
+          {!data.showImage && data.matchPercentage && (
+            <div className="flex flex-col items-end gap-1">
+              <Badge
+                className={`${
+                  data.matchPercentage >= 90
+                    ? "bg-green-600"
+                    : data.matchPercentage >= 75
+                    ? "bg-orange-600"
+                    : "bg-stone-600"
+                } text-white text-lg px-3 py-1`}
+              >
+                {data.matchPercentage}%
+              </Badge>
+              <span className="text-xs text-stone-500">Match</span>
+            </div>
+          )}
+        </div>
+
+        <CardTitle className="text-2xl font-serif font-bold text-stone-900">
+          {data.title}
+        </CardTitle>
+
+        {data.description && (
+          <CardDescription className="text-stone-600 leading-relaxed mt-2">
+            {data.description}
+          </CardDescription>
+        )}
+      </CardHeader>
+
+      <CardContent className="space-y-4 flex-1">
+        {(data.prepTime || data.cookTime || data.servings) && (
+          <div className="flex gap-4 text-sm text-stone-500">
+            {(data.prepTime || data.cookTime) && (
+              <div className="flex items-center gap-1">
+                <Clock className="w-4 h-4" />
+                <span>
+                  {parseInt(String(data.prepTime || 0)) +
+                   parseInt(String(data.cookTime || 0))} mins
+                </span>
+              </div>
+            )}
+
+            {data.servings && (
+              <div className="flex items-center gap-1">
+                <Users className="w-4 h-4" />
+                <span>{data.servings} servings</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {data.missingIngredients && data.missingIngredients.length > 0 && (
+          <div className="p-4 bg-orange-50 border border-orange-100">
+            <h4 className="text-sm font-semibold text-orange-900 mb-2">
+              You&apos;ll need:
+            </h4>
+
+            <div className="flex flex-wrap gap-2">
+              {data.missingIngredients.map((ingredient, i) => (
+                <Badge key={i} variant="outline" className="text-orange-700 border-orange-200 bg-white">
+                  {ingredient}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        )}
+      </CardContent>
+
+      <CardFooter>
+        <Link href={data.href} className="w-full">
+          <Button className="w-full bg-green-600 hover:bg-green-700 text-white gap-2">
+            <ChefHat className="w-4 h-4" />
+            View Full Recipe
+          </Button>
+        </Link>
+      </CardFooter>
+    </Card>
+  );
+}
+
+}
+
