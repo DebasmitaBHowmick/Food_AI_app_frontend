@@ -21,3 +21,6 @@ export type ScanResponse = {
   scansLimit: string | number;
   message: string;
 };
+
+
+

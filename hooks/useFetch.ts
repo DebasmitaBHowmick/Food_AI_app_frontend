@@ -8,7 +8,7 @@ function useFetch<T, A extends unknown[]>(
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const fn = async (...args: A) => {
+  const fn = async (p0: FormData, ...args: A) => {
     setLoading(true);
     setError(null);
 

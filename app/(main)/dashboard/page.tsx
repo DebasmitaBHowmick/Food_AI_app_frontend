@@ -54,7 +54,7 @@ const DashboardPage = async () => {
                     <Image
                       src={recipeOfTheDay.strMealThumb}
                       alt={recipeOfTheDay.strMeal}
-                      fill
+                      fill 
                       className="object-cover"
                     />
                   </div>
@@ -131,6 +131,14 @@ const DashboardPage = async () => {
 
         {/* Areas */}
         <section className="pb-12">
+          <div className="mb-8">
+            <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-2">
+              Browse by your favorite places
+            </h2>
+            <p className="text-stone-600 text-lg font-light">
+             Great Tastes comes with great countries
+            </p>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 border-t border-b border-stone-200 py-6">
             {areas.map((area: Area) => (
               <Link

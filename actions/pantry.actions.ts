@@ -100,8 +100,8 @@ Rules:
         .replace(/```/g, "")
         .trim();
 
-      ingredients = JSON.parse(cleanText);
-
+      ingredients = JSON.parse(cleanText);  
+       
       mapped = ingredients.map((i) => ({
        title: i.name,
         quantity: i.quantity,

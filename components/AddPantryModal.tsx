@@ -3,13 +3,13 @@
 import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from "@/components/ui/dialog";
 import { SetStateAction, useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { Badge, Camera, Check, Divide, Loader2, Plus, X } from "lucide-react";
+import { Badge, Camera, Check, Loader2, Plus, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { addPantryItemManually, savePantryItems, scanPantryImage } from "@/actions/pantry.actions";
 import useFetch from "@/hooks/useFetch";
 import { toast } from "sonner";
 import ImageUploader from "./ImageUploader";
-import { PantryIngredient, ScanResponse } from "@/actions/types/pantryds";
+import  {PantryIngredient, ScanResponse}  from "@/actions/types/pantryds";
 
 
 type AddPantryModalProps = {
@@ -110,7 +110,19 @@ const handleSaveScanned= async ()=> {
     const formData = new FormData();
     formData.append("ingredients", JSON.stringify(scannedIngredients));
     await saveScannedItems({formData});
-}
+};
+
+useEffect(()=> {
+  if(saveData?.success){
+    toast.success(saveData.message);
+    handleClose();
+    if (onSuccess) onSuccess()
+  }
+}, // eslint-disable-next-line react-hooks/exhaustive-deps
+[saveData]);
+
+// Remove scanned ingredient
+
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>

@@ -8,6 +8,7 @@ export const checkUser = async () => {
   try {
     // 1️⃣ Get Clerk user
     const clerkUser = await currentUser();
+    console.log("CLERK USER:", clerkUser?.id);
     if (!clerkUser?.id) return null;
 
     if (!STRAPI_API_TOKEN) {

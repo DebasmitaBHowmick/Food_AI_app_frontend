@@ -40,8 +40,8 @@ const Footer = () => {
         <div>
           <h4 className="text-white font-medium mb-3">Connect</h4>
           <ul className="space-y-2 text-sm text-zinc-400">
-            <li>LinkedIn</li>
-            <li>Twitter</li>
+            <li>Swiggy</li>
+            <li>Zomato</li>
             <li>Instagram</li>
           </ul>
         </div>
@@ -50,7 +50,7 @@ const Footer = () => {
       {/* Bottom bar */}
       <div className="border-t border-zinc-800">
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-zinc-400 gap-2">
-          <p>© 2026 Served. All rights reserved.</p>
+          <p>© 2029 Served. All rights reserved.</p>
           <div className="flex gap-4">
             <span className="cursor-pointer hover:text-white">
               Privacy Policy

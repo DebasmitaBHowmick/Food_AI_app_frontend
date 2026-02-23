@@ -1,4 +1,5 @@
 //pantry page where user can upload or descripe their pantry items
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 import { Button } from "@/components/ui/button"
 import { Check, ChefHat, Edit2, Loader2, Package, Plus, Sparkles, Trash2, X } from "lucide-react"
