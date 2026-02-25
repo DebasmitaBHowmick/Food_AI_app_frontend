@@ -7,11 +7,9 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 
 
+function RecipeContentPage ()  {
 
-function RecipeContentPage () {
-
-//import search params for selected recipes/items
-
+  //import search params for selected recipes/items
 const searchParams = useSearchParams();
 const router = useRouter();
 const recipeName = searchParams.get("cook");
@@ -21,11 +19,8 @@ const [recipe, setRecipe] = useState(null);
 const [recipeId, setRecipeId] = useState(null);
 const [isSaved, setIsSaved] = useState(false);
 
-
-// No recipe name in URL
 if(!recipeName){
-  return
-  (
+  return (
     <div className="min-h-screen bg-stone-50 pt-24 pb-16 px-4">
         <div className="container mx-auto max-w-4xl text-center py-20">
             <div className="bg-orange-50 w-20 h-20 border-2 border-orange-200 flex items-center justify-center mx-auto mb-6">
@@ -44,12 +39,9 @@ if(!recipeName){
           </Link>
         </div>
     </div>
-   
   )
-};
-
- // Loading state
-
+}
+}
 
 
 
@@ -64,9 +56,9 @@ export default function RecipePage() {
             <p className="text-stone-600">Loading recipe...</p>
           </div>
         </div>
-      }
-    >
+      }  >
       <RecipeContentPage />
     </Suspense>
   );
 }
+
